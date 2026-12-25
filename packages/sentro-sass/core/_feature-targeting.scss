@@ -1,0 +1,104 @@
+// Copyright (c) 2026 MatteuSan and its affiliates.
+//
+// This source code is licensed under the MIT license found in the
+// LICENSE file in the root directory of this source tree.
+
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+
+/// Creates a query that matches every child query.
+/// @param {arglist} $feature-queries
+/// @return {map} a feature query.
+@function all($feature-queries...) {
+  @return (kind: 'all', queries: $feature-queries);
+}
+
+/// Creates a query that matches any child query.
+/// @param {arglist} $feature-queries
+/// @return {map} a feature query.
+@function any($feature-queries...) {
+  @return (kind: 'any', queries: $feature-queries);
+}
+
+/// Creates a query that excludes another query.
+/// @param {*} $feature-query
+/// @return {map} a feature query.
+@function without($feature-query) {
+  @return (kind: 'without', query: $feature-query);
+}
+
+/// Checks whether a feature query includes the targeted feature.
+/// @param {*} $feature-query
+/// @param {string} $targeted-feature
+/// @return {boolean} whether the target is included.
+@function create-target($feature-query, $targeted-feature) {
+  @if meta.type-of($targeted-feature) != 'string' or string.length($targeted-feature) == 0 {
+    @error 'Target feature names must be non-empty strings.';
+  }
+
+  @return _matches($feature-query, $targeted-feature);
+}
+
+/// Emits the content only when the target is included.
+/// @param {boolean} $target
+@mixin targets($target) {
+  @if meta.type-of($target) != 'bool' {
+    @error 'A feature target must be created with feature-create-target().';
+  }
+
+  @if $target {
+    @content;
+  }
+}
+
+/// Evaluates a query against a feature name.
+/// @access private
+@function _matches($feature-query, $targeted-feature) {
+  $query-type: meta.type-of($feature-query);
+  @if $query-type == 'string' {
+    @if string.length($feature-query) == 0 {
+      @error 'Feature names cannot be empty.';
+    }
+    @return $feature-query == $targeted-feature;
+  }
+  @if $query-type != 'map' or not map.has-key($feature-query, kind) {
+    @error 'Feature queries must be feature names or query maps created by feature-all(), feature-any(), or feature-without().';
+  }
+
+  $kind: map.get($feature-query, kind);
+  @if $kind == 'all' or $kind == 'any' {
+    @if not map.has-key($feature-query, queries) {
+      @error 'The #{$kind} feature query must contain a queries list.';
+    }
+    $queries: map.get($feature-query, queries);
+    $queries-type: meta.type-of($queries);
+    @if $queries-type != 'list' and $queries-type != 'arglist' {
+      @error 'The #{$kind} feature query must contain a queries list.';
+    }
+
+    @if $kind == 'all' {
+      @each $query in $queries {
+        @if not _matches($query, $targeted-feature) {
+          @return false;
+        }
+      }
+      @return true;
+    }
+
+    @each $query in $queries {
+      @if _matches($query, $targeted-feature) {
+        @return true;
+      }
+    }
+    @return false;
+  }
+  @if $kind == 'without' {
+    @if not map.has-key($feature-query, query) {
+      @error 'The without feature query must contain a query.';
+    }
+    @return not _matches(map.get($feature-query, query), $targeted-feature);
+  }
+
+  @error 'Feature query maps must use the all, any, or without kind.';
+}

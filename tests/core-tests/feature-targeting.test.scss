@@ -1,0 +1,45 @@
+// Copyright (c) 2025 MatteuSan and its affiliates.
+//
+// This source code is licensed under the MIT license found in the
+// LICENSE file in the root directory of this source tree.
+
+@use 'pkg:@matteusan/sentro-sass' as sentro;
+@use 'pkg:sass-true' as true;
+
+@include true.describe('Feature targeting [module]') {
+  @include true.it('matches nested queries when creating targets') {
+    $query: sentro.feature-all(
+      sentro.feature-any(structure, color),
+      sentro.feature-without(animation)
+    );
+
+    @include true.assert-true(sentro.feature-create-target($query, structure));
+    @include true.assert-true(sentro.feature-create-target($query, color));
+    @include true.assert-false(sentro.feature-create-target($query, animation));
+    @include true.assert-false(sentro.feature-create-target($query, typography));
+    @include true.assert-true(sentro.feature-create-target(sentro.feature-all(), structure));
+    @include true.assert-false(sentro.feature-create-target(sentro.feature-any(), structure));
+  }
+
+  @include true.it('emits only styles for included targets') {
+    @include true.assert {
+      @include true.output {
+        @include sentro.feature-targets(
+          sentro.feature-create-target(sentro.feature-any(color, typography), color)
+        ) {
+          color: red;
+        }
+
+        @include sentro.feature-targets(
+          sentro.feature-create-target(sentro.feature-any(color, typography), structure)
+        ) {
+          color: blue;
+        }
+      }
+
+      @include true.expect {
+        color: red;
+      }
+    }
+  }
+}
