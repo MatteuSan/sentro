@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) MatteuSan and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
 import { createRegistry, DtcgImportError } from '../packages/sentro/src';
 import cycleFixture from './fixtures/dtcg-cycle.json';
 import extendsCycleFixture from './fixtures/dtcg-extends-cycle.json';

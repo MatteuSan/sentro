@@ -20,7 +20,7 @@
     "build:ts": "tsc -p packages/sentro/tsconfig.build.json && cd packages/sentro && node scripts/build-css.mjs",
     "build": "pnpm run build:sass && pnpm run build:ts",
     "test:sass": "jest --config=\"jest.config.ts\" sass.test.ts",
-    "test:ts": "jest --config=\"jest.config.ts\" --runInBand registry.test.ts dtcg.test.ts linaria.test.ts",
+    "test:ts": "jest --config=\"jest.config.ts\" --runInBand registry.test.ts dtcg.test.ts feature-targeting.test.ts linaria.test.ts",
     "test:types": "tsc --noEmit",
     "test": "pnpm run test:sass && pnpm run test:ts && pnpm run test:types",
     "pub:sass": "cd packages/sentro-sass && npm publish",

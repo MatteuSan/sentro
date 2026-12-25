@@ -12,7 +12,7 @@ Other token-driven libraries tend to use the utility class method. However, this
 
 Sentro is well-equipped for making your design system into a production-ready design API for your developers to consume.
 
-See the [TypeScript registry and DTCG API](/api/typescript) for the current package interface and CSS generation workflow. Sass consumers can use the maintained [`@matteusan/sentro-sass`](https://www.npmjs.com/package/@matteusan/sentro-sass) package.
+See the [TypeScript registry and DTCG API](/api/typescript) for the current package interface and CSS generation workflow. Component authors can use [feature targeting](/api/feature-targeting) in TypeScript and Sass. Sass consumers can use the maintained [`@matteusan/sentro-sass`](https://www.npmjs.com/package/@matteusan/sentro-sass) package.
 
 ## Showcase
 #### Sass compatibility example

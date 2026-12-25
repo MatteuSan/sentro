@@ -9,6 +9,7 @@ npm install @matteusan/sentro-sass --save
 
 ## Documentation
 - The documentation for this project is located [here](https://sentro.matteusan.com/docs).
+- See the [feature-targeting guide](https://sentro.matteusan.com/docs/api/feature-targeting) to conditionally include categorized component styles.
 
 ## Showcase
 #### SCSS Input

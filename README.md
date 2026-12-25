@@ -27,7 +27,7 @@ Import the published starter stylesheet with `import '@matteusan/sentro/styles.c
 npx sentro-css ./tokens.json --prefix acme --namespace primitive --context theme --separator . --out ./dist/tokens.css
 ```
 
-See the [TypeScript API guide](https://sentro.matteusan.com/docs/api/typescript) for registry, DTCG, and CSS generation details.
+See the [TypeScript API guide](https://sentro.matteusan.com/docs/api/typescript) for registry, DTCG, and CSS generation details, and the [feature-targeting guide](https://sentro.matteusan.com/docs/api/feature-targeting) for component style authoring in TypeScript and Sass.
 
 ## Sass compatibility
 Install the separately maintained Sass package to continue using the existing mixins and functions:

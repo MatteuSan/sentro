@@ -32,4 +32,5 @@ $breakpoint-validation: true !default;
   $ds-separator: $separator,
   $validation: $breakpoint-validation
 );
+@forward 'feature-targeting' as feature-*;
 @forward 'throw' as throw-*;

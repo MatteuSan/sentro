@@ -61,6 +61,10 @@ npx sentro-css ./tokens.json \
 
 Sentro validates and normalizes the DTCG data, emits Linaria `css` source, and runs its build-time extractor. The resulting CSS contains static custom-property declarations and requires no Linaria setup in the consuming application.
 
+## Author component styles
+
+Use the [feature-targeting API](./feature-targeting) to include categorized component styles from TypeScript or Sass.
+
 ## Sass compatibility
 
 The Sass API remains maintained in the separate `@matteusan/sentro-sass` package. See the [Sass token](./tokens) and [settings](./settings) API guides.
