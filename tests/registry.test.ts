@@ -7,6 +7,7 @@
 
 import {
   createRegistry,
+  colorWithAlpha,
   SentroError,
   throwError,
   throwWarning,
@@ -67,6 +68,45 @@ describe('registry', () => {
     expect(registry.tokens.registryGet({ exceptions: ['color'] })).toEqual(['color-light', 'spacing-small']);
   });
 
+  it('returns primitive alpha-adjusted strings only for recognized color tokens', () => {
+    const registry = createRegistry({
+      prefix: 'sdc',
+      namespace: 'primitive',
+      context: 'theme',
+      separator: '.',
+    });
+    registry.tokens.create('color.brand', '#f00');
+    registry.tokens.create('color.brand-alias', `var(${registry.tokens.cssVariableName('color.brand')})`);
+    registry.tokens.create('spacing.small', '4px');
+    registry.tokens.create('spacing.alias', `var(${registry.tokens.cssVariableName('spacing.small')})`);
+    registry.tokens.create('unrecognized-variable', 'var(--external-color)');
+    registry.tokens.create('color.invalid', '4px', { type: 'color' });
+    registry.tokens.create({
+      palette: {
+        $type: 'color',
+        brand: { $value: { colorSpace: 'srgb', components: [0.1, 0.2, 0.3] } },
+      },
+    });
+
+    const colorReference = registry.tokens.get('color.brand');
+    const colorWithAlpha = registry.tokens.getWithAlpha('color.brand', 50);
+
+    expect(typeof colorReference).toBe('string');
+    expect(colorReference).toBe('var(--sdc-primitive-theme-color-brand)');
+    expect(typeof colorWithAlpha).toBe('string');
+    expect(colorWithAlpha).toBe('rgba(from var(--sdc-primitive-theme-color-brand) r g b / 50%)');
+    expect(registry.tokens.getWithAlpha('color.brand-alias', 0.5)).toBe(
+      'rgba(from var(--sdc-primitive-theme-color-brand-alias) r g b / 0.5)',
+    );
+    expect(registry.tokens.getWithAlpha('palette.brand', '25%')).toBe(
+      'rgba(from var(--sdc-primitive-theme-palette-brand) r g b / 25%)',
+    );
+    expect(() => registry.tokens.getWithAlpha('spacing.small', 50)).toThrow(SentroError);
+    expect(() => registry.tokens.getWithAlpha('spacing.alias', 50)).toThrow(SentroError);
+    expect(() => registry.tokens.getWithAlpha('unrecognized-variable', 50)).toThrow(SentroError);
+    expect(() => registry.tokens.getWithAlpha('color.invalid', 50)).toThrow(SentroError);
+  });
+
   it('resolves key fallbacks and binds new keys', () => {
     const registry = createRegistry({ prefix: 'sdc' });
     registry.tokens.create('surface', '#fff');
@@ -112,7 +152,13 @@ describe('registry', () => {
   });
 
   it('provides selector, validation, and utility equivalents', () => {
-    const registry = createRegistry({ prefix: 'sdc' });
+    const registry = createRegistry({
+      prefix: 'sdc',
+      namespace: 'primitive',
+      context: 'theme',
+      separator: '.',
+    });
+    registry.tokens.create('color.brand', '#f00');
 
     expect(registry.selectors.create('.card')).toBe('.sdc-card');
     expect(registry.selectors.create('&#active')).toBe('&#sdc-active');
@@ -124,6 +170,12 @@ describe('registry', () => {
     expect(utilities.toRem(18)).toBe('1.125rem');
     expect(utilities.stringReplace('a.b.c', '.', '-')).toBe('a-b-c');
     expect(utilities.stringSplit('a.b.c', '.')).toEqual(['a', 'b', 'c']);
+    expect(colorWithAlpha(registry.tokens.get('color.brand'), '35%')).toBe(
+      'rgba(from var(--sdc-primitive-theme-color-brand) r g b / 35%)',
+    );
+    expect(utilities.colorWithAlpha('var(--sdc-primitive-theme-color-brand)', 0.5)).toBe(
+      'rgba(from var(--sdc-primitive-theme-color-brand) r g b / 0.5)',
+    );
     expect(utilities.toEm(16)).toBe('1em');
     expect(utilities.prefix('transform', 'scale(1)')).toEqual([
       { property: '-webkit-transform', value: 'scale(1)' },

@@ -30,6 +30,8 @@ primitive.tokens.get('color.light');
 
 `registry.tokens`, `registry.keys`, and `registry.breakpoints` provide creation, validation, lookup/raw lookup, fallback, binding, filtering, and enumeration methods. `registry.selectors` and the exported `utilities` and `validators` provide TypeScript equivalents for the portable Sass helpers.
 
+`tokens.get()` returns a primitive CSS variable string. Use `tokens.getWithAlpha(name, alpha)` to return a primitive CSS relative-color string for a recognized color token.
+
 ## Create tokens from objects or DTCG JSON
 
 `tokens.create(group)` accepts a regular nested JavaScript token object or a DTCG Format Module document. It identifies DTCG input by its reserved fields, validates it, resolves aliases and JSON Pointers, and commits tokens only after the complete document succeeds. Existing single-token calls such as `tokens.create(name, value, metadata)` remain available.
@@ -65,6 +67,23 @@ Sentro validates and normalizes the DTCG data, emits Linaria `css` source, and r
 
 Use the [feature-targeting API](./feature-targeting) to include categorized component styles from TypeScript or Sass.
 
+### Adjust a color token's alpha
+
+`tokens.getWithAlpha()` returns a CSS relative-color expression, so you can set a token's alpha channel without resolving the custom property in JavaScript:
+
+```ts
+import { createRegistry } from '@matteusan/sentro';
+
+const registry = createRegistry({ prefix: 'acme', namespace: 'primitive', context: 'theme', separator: '.' });
+registry.tokens.create('color.brand', '#0b78c8');
+const translucentBrand = registry.tokens.getWithAlpha('color.brand', 35);
+// rgba(from var(--acme-primitive-theme-color-brand) r g b / 35%)
+```
+
+Alpha can be a CSS number or percentage string; numbers greater than `1` are treated as percentages. Sentro allows this operation for recognized CSS color literals, DTCG color values, and `var(...)` values that resolve to a registered color token. Calling it for any other token throws `SentroError` with code `INVALID_ARGUMENT`. The standalone `colorWithAlpha()` utility remains available for arbitrary CSS color expressions without token-type checking.
+
 ## Sass compatibility
 
 The Sass API remains maintained in the separate `@matteusan/sentro-sass` package. See the [Sass token](./tokens) and [settings](./settings) API guides.
+
+CSS relative-color expressions require browser support for relative color syntax.

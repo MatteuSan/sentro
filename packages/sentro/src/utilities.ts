@@ -35,6 +35,10 @@ export function toEm(pixels: number): string {
 
 export const pxToRem = toRem;
 
+export function colorWithAlpha(color: string, alpha: string | number): string {
+    return `rgba(from ${color} r g b / ${alpha})`;
+}
+
 export function stringReplace(value: string, search: string, replacement = ''): string {
     if (search.length === 0) {
         return value;

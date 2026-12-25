@@ -18,7 +18,7 @@ export {emitLinariaSource} from './linaria';
 export {SentroError, throwError, throwWarning} from './errors';
 export type {SentroErrorCode, SentroErrorOptions} from './errors';
 export {isEmpty, isType, hasItem, hasProperty} from './validation';
-export {toRem, toEm, pxToRem, stringReplace, stringSplit, lineClamp, prefix} from './utilities';
+export {toRem, toEm, pxToRem, colorWithAlpha, stringReplace, stringSplit, lineClamp, prefix} from './utilities';
 export type {CssDeclaration} from './utilities';
 export type {
     BreakpointContext,
