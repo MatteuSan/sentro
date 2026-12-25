@@ -30,6 +30,7 @@
     "@matteusan/sentro": "workspace:*",
     "@matteusan/sentro-sass": "workspace:*",
     "@types/jest": "^29.5.14",
+    "@types/node": "^26.6.12",
     "@wyw-in-js/cli": "^2.8.1",
     "gulp": "^5.0.0",
     "gulp-sass": "^6.0.0",
