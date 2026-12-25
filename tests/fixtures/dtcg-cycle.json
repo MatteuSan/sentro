@@ -1,0 +1,11 @@
+{
+  "values": {
+    "$type": "number",
+    "first": {
+      "$value": "{values.second}"
+    },
+    "second": {
+      "$value": "{values.first}"
+    }
+  }
+}

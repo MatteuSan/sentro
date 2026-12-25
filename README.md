@@ -1,19 +1,45 @@
 # Sentro
-A low-level SCSS library for building robust token-driven design systems at scale.
+A TypeScript design-token package for isolated registries, DTCG import, and build-time CSS generation. The original Sass implementation remains maintained as `@matteusan/sentro-sass`.
 
-## Installation
+## TypeScript package
 ```sh
-# NPM
-npm install @matteusan/sentro --save
+npm install @matteusan/sentro
 ```
 
-## Documentation
-- The documentation for this project is located [here](https://sentro.matteusan.com/docs).
+```ts
+import { createRegistry } from '@matteusan/sentro';
+import tokens from './tokens.json';
+
+const primitive = createRegistry({
+  prefix: 'acme',
+  namespace: 'primitive',
+  context: 'theme',
+  separator: '.',
+});
+
+primitive.tokens.create(tokens);
+const color = primitive.tokens.get('color.brand.500');
+```
+
+Import the published starter stylesheet with `import '@matteusan/sentro/styles.css'`. Generate project-specific CSS with `sentro-css`; it runs Linaria extraction internally, so consumers do not configure a Linaria plugin:
+
+```sh
+npx sentro-css ./tokens.json --prefix acme --namespace primitive --context theme --separator . --out ./dist/tokens.css
+```
+
+See the [TypeScript API guide](https://sentro.matteusan.com/docs/api/typescript) for registry, DTCG, and CSS generation details.
+
+## Sass compatibility
+Install the separately maintained Sass package to continue using the existing mixins and functions:
+
+```sh
+npm install @matteusan/sentro-sass
+```
 
 ## Showcase
-#### SCSS Input
+#### Sass input
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme'
 );

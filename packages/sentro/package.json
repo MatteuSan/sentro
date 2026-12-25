@@ -1,17 +1,39 @@
 {
   "name": "@matteusan/sentro",
-  "version": "1.4.0",
-  "description": "A low-level SCSS library for building robust token-driven design systems at scale.",
-  "main": "_index.scss",
+  "version": "2.0.0",
+  "description": "Isolated TypeScript design-token registries with DTCG import and build-time CSS extraction.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**",
+    "scripts/build-css.mjs",
+    "fixtures/default-tokens.json",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "sentro-css": "./scripts/build-css.mjs"
+  },
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
   "author": "Matteu",
   "license": "MIT",
   "keywords": [
-    "css",
-    "frontend",
-    "scss",
-    "scss-framework",
     "design-tokens",
-    "design-system"
+    "design-system",
+    "typescript",
+    "linaria",
+    "dtcg"
   ],
   "readme": "README.md",
   "repository": {
@@ -21,16 +43,15 @@
   "bugs": {
     "url": "https://github.com/MatteuSan/sentro/issues"
   },
-  "exports": {
-    ".": {
-      "sass": "./_index.scss"
-    }
-  },
+  "homepage": "https://github.com/MatteuSan/sentro#readme",
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://github.com/MatteuSan/sentro#readme",
-  "peerDependencies": {
-    "sass": "^1.74.1"
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@linaria/core": "^8.5.2",
+    "@wyw-in-js/cli": "^2.8.1"
   }
 }

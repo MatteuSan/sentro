@@ -1,21 +1,11 @@
 {
   "name": "sentro",
   "version": "1.4.0",
-  "description": "A low-level SCSS library for building robust token-driven design systems at scale.",
-  "main": "packages/sentro/_index.scss",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "description": "Sentro design-token package monorepo.",
   "author": "Matteu",
   "license": "MIT",
-  "files": [
-    "packages/sentro/*"
-  ],
-  "keywords": [
-    "css",
-    "frontend",
-    "scss",
-    "scss-framework",
-    "design-tokens",
-    "design-system"
-  ],
   "readme": "README.md",
   "repository": {
     "type": "git",
@@ -24,20 +14,23 @@
   "bugs": {
     "url": "https://github.com/MatteuSan/sentro/issues"
   },
-  "publishConfig": {
-    "access": "restricted"
-  },
   "homepage": "https://github.com/MatteuSan/sentro#readme",
   "scripts": {
-    "build:sass": "yarn && gulp --gulpfile=\"gulpfile.ts\"",
-    "test:sass": "yarn && jest --config=\"jest.config.ts\"",
-    "pub:major": "npm version major --force && cd packages/sentro && npm version major --force && npm publish",
-    "pub:minor": "npm version minor --force && cd packages/sentro && npm version minor --force && npm publish",
-    "pub:patch": "npm version patch --force && cd packages/sentro && npm version patch --force && npm publish"
+    "build:sass": "gulp --gulpfile=\"gulpfile.ts\"",
+    "build:ts": "tsc -p packages/sentro/tsconfig.build.json && cd packages/sentro && node scripts/build-css.mjs",
+    "build": "pnpm run build:sass && pnpm run build:ts",
+    "test:sass": "jest --config=\"jest.config.ts\" sass.test.ts",
+    "test:ts": "jest --config=\"jest.config.ts\" --runInBand registry.test.ts dtcg.test.ts linaria.test.ts",
+    "test:types": "tsc --noEmit",
+    "test": "pnpm run test:sass && pnpm run test:ts && pnpm run test:types",
+    "pub:sass": "cd packages/sentro-sass && npm publish",
+    "pub:ts": "cd packages/sentro && npm publish"
   },
   "devDependencies": {
-    "@matteusan/sentro": "file:./packages/sentro",
+    "@matteusan/sentro": "workspace:*",
+    "@matteusan/sentro-sass": "workspace:*",
     "@types/jest": "^29.5.14",
+    "@wyw-in-js/cli": "^2.8.1",
     "gulp": "^5.0.0",
     "gulp-sass": "^6.0.0",
     "jest": "^29.7.0",

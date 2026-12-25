@@ -6,3 +6,7 @@
 
 /tests/**/*.test.css
 /tests/**/*.test.css.map
+/packages/sentro/dist
+/packages/sentro/.generated
+/packages/sentro/node_modules
+/packages/sentro-sass/node_modules

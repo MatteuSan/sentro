@@ -1,9 +1,9 @@
 ---
-title: Settings
+title: Sass Settings
 slug: /api/settings
 ---
-# Settings
-Here's the configuration API when using the main Sentro module.
+# Sass Settings
+This page documents the configuration API for the separately maintained `@matteusan/sentro-sass` package.
 
 ## `$prefix`
 It accepts a string. This will serve as the prefix for your design system. Prefixes are a great solution to identifying your design system from another.
@@ -22,7 +22,7 @@ It accepts a string. This will be the separator for your tokens. By default, it 
 This is specifically useful if your design system specifications call for a different separator for tokens. For example, you want to use `.` instead of `-` for your tokens. You can set it like this:
 
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme',
   $separator: '.' // uses . instead of - to separate tokens.
@@ -46,7 +46,7 @@ body {
 The scope of this setting is not only exclusive to tokens but also to keys and breakpoints:
 
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme',
   $separator: '.'
@@ -97,7 +97,7 @@ It accepts a boolean value. This will enable/disable token validation throughout
 Use it upon using the module in the root stylesheet.
 
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme',
   $token-validation: false
@@ -111,7 +111,7 @@ It accepts a boolean value. This will enable/disable key validation throughout t
 Use it upon using the module in the root stylesheet.
 
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme',
   $key-validation: false
@@ -122,7 +122,7 @@ Use it upon using the module in the root stylesheet.
 It accepts a character. This will be the default token separator for your entire design system.
 
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme',
   $default-separator: '.' // uses . instead of - to separate tokens.
@@ -133,7 +133,7 @@ It accepts a character. This will be the default token separator for your entire
 It accepts a boolean value. Specifies if the errors and warnings provided are verbose. It is turned off by default.
 
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme',
   $verbose: true
@@ -144,7 +144,7 @@ It accepts a boolean value. Specifies if the errors and warnings provided are ve
 It accepts a boolean value. This will allow functions like `key-create` to automatically query the token registry and get its value in CSS custom property form. Otherwise, it will only use the entered value as-is. If this setting is turned on, you are required to specify what action to perform by calling Sentro's other functions such as `token-get-raw()`, `token-switch()`, etc. This is turned off by default.
 
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme',
   $strict-values: true

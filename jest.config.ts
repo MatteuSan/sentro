@@ -10,10 +10,8 @@ import { JestConfigWithTsJest } from 'ts-jest';
 const config: JestConfigWithTsJest = {
   clearMocks: true,
   rootDir: './tests',
-  globals: {
-    'ts-jest': {
-      tsconfig: './tsconfig.json'
-    }
+  transform: {
+    '^.+\\.tsx?$': ['ts-jest', { tsconfig: './tsconfig.json' }],
   },
   verbose: true,
 };

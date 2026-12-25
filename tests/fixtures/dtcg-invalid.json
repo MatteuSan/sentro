@@ -1,0 +1,8 @@
+{
+  "colors": {
+    "$type": "color",
+    "invalid": {
+      "$value": "#ffffff"
+    }
+  }
+}

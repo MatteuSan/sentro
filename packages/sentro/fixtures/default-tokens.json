@@ -1,0 +1,31 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.07, 0.17, 0.33],
+        "alpha": 1,
+        "hex": "#122c53"
+      }
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.67, 0],
+        "alpha": 1,
+        "hex": "#ffac00"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "small": {
+      "$value": {
+        "value": 0.3,
+        "unit": "rem"
+      }
+    }
+  }
+}

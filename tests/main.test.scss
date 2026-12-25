@@ -4,7 +4,7 @@
 // LICENSE file in the root directory of this source tree.
 
 @use 'pkg:sass-true' as *;
-@use 'pkg:@matteusan/sentro';
+@use 'pkg:@matteusan/sentro-sass' as sentro;
 
 @use 'core-tests';
 @use 'tools-tests';

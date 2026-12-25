@@ -1,11 +1,16 @@
-# editorconfig.org
 root = true
 
-[{*.scss, *.css, *.ts}]
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[{*.scss, *.css, *.ts, *.json}]
 indent_style = space
 indent_size = 2
 tab_width = 2
 continuation_indent_size = 2 # IntelliJ family IDEs
-end_of_line = lf
-charset = utf-8
-trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false

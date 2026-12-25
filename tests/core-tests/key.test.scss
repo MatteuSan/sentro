@@ -3,7 +3,7 @@
 // This source code is licensed under the MIT license found in the
 // LICENSE file in the root directory of this source tree.
 
-@use 'pkg:@matteusan/sentro';
+@use 'pkg:@matteusan/sentro-sass' as sentro;
 @use 'pkg:sass-true' as true;
 
 @include true.describe('Key [module]') {

@@ -3,19 +3,21 @@ title: Sentro
 slug: /
 ---
 # Sentro
-A low-level SCSS library for building and managing token-driven design systems.
+A TypeScript design-token package for independent registries, DTCG imports, and generated CSS. The Sass API remains available separately as `@matteusan/sentro-sass`.
 
 By utilizing a token-driven approach for your design system, it is easier than ever to enforce consistency, beauty, and delightful DX without sacrificing flexibility, and scalability.
 
 ## What makes it different?
 Other token-driven libraries tend to use the utility class method. However, this library uses native css custom properties to its fullest extent. This makes it much more flexible compared to the other libraries as you're working directly with CSS and you are in control with your styles.
 
-Sentro is well-equipped for making your design system into a production ready design API for your developers to consume.
+Sentro is well-equipped for making your design system into a production-ready design API for your developers to consume.
+
+See the [TypeScript registry and DTCG API](/api/typescript) for the current package interface and CSS generation workflow. Sass consumers can use the maintained [`@matteusan/sentro-sass`](https://www.npmjs.com/package/@matteusan/sentro-sass) package.
 
 ## Showcase
-#### SCSS Input
+#### Sass compatibility example
 ```scss
-@use 'pkg:@matteusan/sentro' with (
+@use 'pkg:@matteusan/sentro-sass' as sentro with (
   $prefix: 'sdc',
   $context: 'theme'
 );
@@ -53,23 +55,23 @@ Sentro is well-equipped for making your design system into a production ready de
 #### CSS Output
 ```css
 :root {
-  --sdb-theme-primary: #122c53;
-  --sdb-theme-primary-light: #536b99;
-  --sdb-theme-primary-dark: #061021;
-  --sdb-theme-primary-ink: #fff;
-  --sdb-theme-secondary: #ffac00;
-  --sdb-theme-secondary-light: #ffd77e;
-  --sdb-theme-secondary-dark: #533800;
-  --sdb-theme-secondary-ink: #000;
-  --sdb-theme-radius-small: 0.3rem;
-  --sdb-theme-radius-medium: 0.5rem;
-  --sdb-theme-radius-large: 0.7rem;
+  --sdc-theme-primary: #122c53;
+  --sdc-theme-primary-light: #536b99;
+  --sdc-theme-primary-dark: #061021;
+  --sdc-theme-primary-ink: #fff;
+  --sdc-theme-secondary: #ffac00;
+  --sdc-theme-secondary-light: #ffd77e;
+  --sdc-theme-secondary-dark: #533800;
+  --sdc-theme-secondary-ink: #000;
+  --sdc-theme-radius-small: 0.3rem;
+  --sdc-theme-radius-medium: 0.5rem;
+  --sdc-theme-radius-large: 0.7rem;
 }
 
 .my-button-theme {
-    background: var(--sdb-button-fill, var(--sdb-theme-secondary));
-    color: var(--sdb-button-ink, var(--sdb-theme-secondary-ink));
-    border-color: var(--sdb-button-border, var(--sdb-theme-secondary));
-    border-radius: var(--sdb-button-radius, var(--sdb-theme-radius-small));
+    background: var(--sdc-button-fill, var(--sdc-theme-secondary));
+    color: var(--sdc-button-ink, var(--sdc-theme-secondary-ink));
+    border-color: var(--sdc-button-border, var(--sdc-theme-secondary));
+    border-radius: var(--sdc-button-radius, var(--sdc-theme-radius-small));
 }
 ```
