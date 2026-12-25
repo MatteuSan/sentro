@@ -8,7 +8,7 @@
 /// Prefixing errors/warns.
 /// @access private
 @function _identify($source, $context) {
-  @return if(validators.is-empty($source) == false, '#{$context} [#{$source}]:', '#{$context}:');
+  @return if(sass(validators.is-empty($source) == false): '#{$context} [#{$source}]:'; else: '#{$context}:');
 }
 
 /// Throws an error.

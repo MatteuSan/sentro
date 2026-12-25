@@ -31,6 +31,6 @@
   },
   "homepage": "https://github.com/MatteuSan/sentro#readme",
   "peerDependencies": {
-    "sass": "^1.74.1"
+    "sass": "^1.95.0"
   }
 }

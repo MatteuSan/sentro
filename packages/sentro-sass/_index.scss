@@ -10,7 +10,7 @@ $verbose: false !default;
 $strict-values: false !default;
 
 $module-mode: false !default;
-$_validation: if($module-mode == true, false, true);
+$_validation: if(sass($module-mode == true): false; else: true);
 
 $token-validation: $_validation !default;
 $key-validation: $_validation !default;
