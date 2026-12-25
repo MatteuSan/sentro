@@ -5,6 +5,7 @@
 /dump
 
 /tests/**/*.test.css
+/tests/**/build.css
 /tests/**/*.test.css.map
 /packages/sentro/dist
 /packages/sentro/.generated

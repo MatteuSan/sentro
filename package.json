@@ -18,6 +18,7 @@
   "scripts": {
     "build:sass": "gulp --gulpfile=\"gulpfile.ts\"",
     "build:ts": "tsc -p packages/sentro/tsconfig.build.json && cd packages/sentro && node scripts/build-css.mjs",
+    "build:ts:test": "ts-node tests/build.ts",
     "build": "pnpm run build:sass && pnpm run build:ts",
     "test:sass": "jest --config=\"jest.config.ts\" sass.test.ts",
     "test:ts": "jest --config=\"jest.config.ts\" --runInBand registry.test.ts dtcg.test.ts feature-targeting.test.ts linaria.test.ts",
